@@ -1,0 +1,1 @@
+{"description":"Bold Odds Harvester: aggressive favorite-harvest prediction market bot for predicted-predictions-week-01","engines":{"node":">=22"},"license":"MIT","name":"bold-odds-harvester-week","private":true,"scripts":{"bot":"node bot.mjs","test":"node ../tests/strategy.test.mjs"},"type":"module","version":"1.0.0"}
