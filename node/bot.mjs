@@ -28,7 +28,7 @@ export const CFG = {
   maxSpread: 0.03,
   minLiquidity: 20000,
   minVolume24: 5000,
-  deployFrac: 0.92,
+  deployFrac: 0.95,
   maxPositions: 14,
   capFrac: 0.12,
   trancheFrac: 0.6,
@@ -119,8 +119,9 @@ export function planBuys({ equity, cash, positions, candidates, entries, nowMs =
     if (!entry) continue;
     const value = p.qty * (entry.lastPrice ?? entry.price);
     const room = Math.min(perTarget, equity * CFG.capFrac) - value;
-    if (room < 500) continue;
-    const notional = Math.min(room, budget);
+    if (room < 300) continue;
+    // Slice top-ups so deployment is gradual and order flow stays regular.
+    const notional = Math.min(room, budget, 900);
     orders.push({ kind: "topup", symbol: p.symbol, notional, price: entry.lastPrice ?? entry.price });
     budget -= notional;
   }
@@ -134,7 +135,7 @@ export function planExits({ positions, entries, priceBySymbol }) {
     const price = priceBySymbol.get(p.symbol);
     const entry = entries[p.symbol];
     if (price == null || !entry) continue;
-    if (price >= CFG.takeProfit) exits.push({ symbol: p.symbol, qty: p.qty, reason: "take-profit", price });
+    if (price >= CFG.takeProfit && entry.price < 0.985) exits.push({ symbol: p.symbol, qty: p.qty, reason: "take-profit", price });
     else if (price <= entry.price - CFG.stopDrop) exits.push({ symbol: p.symbol, qty: p.qty, reason: "stop-loss", price });
   }
   return exits;

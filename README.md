@@ -15,11 +15,14 @@ for the make.fun bounty **Race a live prediction market bot on predicted.gg for 
 - Buys liquid favorites priced **0.82-0.97** (spread <= 0.03, liquidity and
   24h volume floors), one side per event, avoiding markets that resolve
   near the race deadline.
-- Deploys about **90% of equity** across up to 12 positions, capped at
-  **12% of equity** each, entered in two tranches (60% first) so the fill
-  gate is met early and sizing stays inside the 25%-per-order rule.
+- Deploys about **95% of equity** across up to 14 positions, capped at
+  **12% of equity** each, entered in tranches (60% first, then sliced
+  top-ups) so the fill gate is met early and sizing stays inside the
+  25%-per-order rule. Near-certainty favorites (0.97-0.995) fill the
+  remaining deployment when the 0.82-0.97 band has too few contracts.
 - Exits on a **9-point stop-loss** below entry or a **0.99 take-profit**
-  rotation. Open positions count at mark at the deadline, so there is no
+  rotation for positions entered below 0.985. Open positions count at
+  mark at the deadline, so there is no
   forced flatten donating the spread; new buys stop 12 hours out.
 - Every race order is tagged `mf1.<commit8>.<n>`; the agent is bound to
   this entry by the signed receipt in `PREDICTED.json`.
